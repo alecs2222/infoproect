@@ -1,0 +1,105 @@
+import random
+start = int(input("добро пожаловать в игру угадай число, выберите уровень сложность \n1.легкий \n2.средний\n3. сложный \n"))
+
+
+
+def legki(easylevel,randomeasy):
+    if easylevel ==  randomeasy:
+        print("вы угадали!")
+        return True
+    else:
+        print("не угадали")
+        return False
+
+
+
+def average(intermediatelevel, randov_sred):
+    if intermediatelevel == randov_sred:
+        print("вы угадали!")
+        return True
+    else:
+        print("не угадали")
+        return False
+
+
+
+
+def difficult(difficultlevel, randomcomplex):
+    if difficultlevel== randomcomplex:
+        print("вы угадали!")
+        return True
+    else:
+        print("не угадали")
+        return False
+
+
+
+def sekret(sekretlevel, randomsekret):
+    if sekretlevel == randomsekret:
+        print("вы угадали!")
+        return True
+    else:
+        print("не угадали")
+        return False
+
+
+
+if start == 1 :
+    print("программа загадала рандомное число от 1 до 100, попробуйте его угадать ")
+    randomeasy = random.randint(1,2)
+    easylevel = int(input("угадайте"))
+    print(legki(easylevel,randomeasy))
+   
+    while  True:
+        try:
+            easylevel = int(input("не угадали! угадайте еще раз" ))
+            if legki(easylevel,randomeasy):
+                break
+        except ValyeError:
+            print("введите число")
+                
+elif start == 2:
+    print("программа загадала рандомное число от 1 до 1000, попробуйте его угадать ")
+    randov_sred = random.randint(1, 1000)
+    intermediatelevel =  int(input("угадайте"))
+    print(average(intermediatelevel,randov_sred))
+    while  True:
+        try:
+            intermediatelevel = int(input("не угадали! угадайте еще раз" ))
+            if average(intermediatelevel,randov_sred):
+                break
+        except ValyeError:
+            print("введите число")    
+
+
+
+elif start == 3 :
+    print("программа загадала рандомное число от 1 до 10000, попробуйте его угадать ")
+    randomcomplex = random.randint(1, 10000)
+    difficultlevel = int(input("угадайте"))
+    print(difficult(difficultlevel, randomcomplex))
+    while  True:
+        try:
+            difficultlevel = int(input("не угадали! угадайте еще раз" ))
+            if difficult(difficultlevel, randomcomplex):
+                break
+        except ValyeError:
+            print("введите число")
+
+elif start == 4 :
+    print("воу это же секретный уровень!программа загадала рандомное число от 1 до 1000000, попробуйте его угадать ")
+    randomsekret= random.randint(1, 1000000)
+    sekretlevel = int(input("угадайте"))
+    print(sekret(sekretlevel, randomsekret))
+    while  True:
+        try:
+            sekretlevel = int(input("не угадали! угадайте еще раз" ))
+            if sekret(sekretlevel, randomsekret):
+                break
+        except ValyeError:
+            print("введите число")
+
+
+else :
+    print("напишите вариант")
+    
